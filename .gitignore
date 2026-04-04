@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.env
+*.png
+manifest.json
+.u2net/
