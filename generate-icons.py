@@ -24,7 +24,7 @@ from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 # Kie AI Configuration
-API_KEY = os.environ.get("KIE_AI_API_KEY", "4ff9d0e13da1446a2d6d1626b1476c81")
+API_KEY = os.environ.get("KIE_AI_API_KEY", "")
 BASE_URL = "https://api.kie.ai/api/v1/jobs"
 MODEL = "nano-banana-pro"
 
@@ -164,6 +164,9 @@ def generate_single(icon, output_dir, use_rembg=True, keep_originals=False):
 
 
 def main():
+    if not API_KEY:
+        sys.exit("ERROR: falta la variable de entorno KIE_AI_API_KEY")
+
     if len(sys.argv) < 3:
         print("Uso: python3 scripts/generate-icons.py <output_dir> <icons_json>")
         print("  icons_json: path a archivo JSON con array de iconos")
